@@ -43,6 +43,7 @@ That's it. A full architecture report will be generated and saved to your projec
   - [Natural language (recommended)](#natural-language-recommended)
   - [Slash command](#slash-command)
 - [Modes](#modes)
+- [Updating your report](#updating-your-report)
 - [Model & effort](#model--effort)
 - [How it works](#how-it-works)
 - [Configuration](#configuration)
@@ -272,6 +273,30 @@ You don't need to know the slash command exists. Just describe what you need —
 | **Full** (default) | All 10 sections + Mermaid sequence diagrams for core flows                         | First time on a project, onboarding a new teammate        |
 | **Quick**          | overview, stack, architecture, folders, services, and reference only — no diagrams | Fast orientation, familiar stack                          |
 | **No diagrams**    | All 10 sections, flow analysis skipped                                             | Large codebases where you want structure without the wait |
+
+---
+
+## Updating your report
+
+The onboarding report is a **snapshot**, not a living document. It captures the state of your codebase at the moment it was generated. As the project evolves — new services, refactored modules, updated dependencies — the report becomes stale.
+
+To refresh it, just run `/rampup` again. If the output file already exists, the skill will ask:
+
+> "File already exists at `./ONBOARDING.md`. Overwrite? (yes/no/new path)"
+
+Choose **yes** to replace it with a fresh analysis, or provide a **new path** to keep the previous version as a historical snapshot.
+
+### When to regenerate
+
+| Scenario | What to run |
+| --- | --- |
+| Refresh your mental model after weeks of heads-down work | `/rampup` or `"Regenerate the onboarding report"` |
+| Quick check on architecture changes after a sprint | `/rampup quick` or `"Quick overview of how the project looks now"` |
+| Focus on a specific area that changed | `/rampup auth` or `"Update the report, focus on the auth layer"` |
+| Keep a versioned snapshot before a major refactor | `/rampup` → choose new path: `./docs/onboarding-2025-Q1.md` |
+| Generate a fresh report in a different language for a new teammate | `"Regenerate the onboarding in Portuguese"` |
+
+> **Tip:** If your team commits the report to the repo, regenerating it after major milestones keeps the onboarding doc current for future hires — with zero manual writing.
 
 ---
 
