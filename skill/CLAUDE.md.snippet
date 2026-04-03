@@ -1,0 +1,54 @@
+<!-- rampup:start -->
+## Project Rampup
+
+When a user asks to understand, explore, analyze, or get oriented in this codebase
+for the first time, invoke the `/rampup` skill to generate a structured report.
+
+Match the user's intent to the appropriate invocation. Pass any qualifiers directly as arguments — the skill understands natural language:
+
+- Requests for a quick overview or fast summary
+  → `/rampup quick`
+- Requests that mention diagrams, flows, or visual explanations
+  → `/rampup` (full mode — diagrams are included by default)
+- Requests to skip diagrams or get a faster full analysis
+  → `/rampup no diagrams`
+- Requests that specify a focus area (e.g. "focus on the auth layer")
+  → `/rampup <focus area>`
+- Requests in a specific language (e.g. "en español", "em português")
+  → `/rampup en español` (pass the language qualifier as-is)
+- Requests for specific sections (e.g. "solo arquitectura y flujos", "only architecture and flows")
+  → `/rampup solo arquitectura y flujos`
+- Combined requests (e.g. "haceme un onboarding rápido en español")
+  → `/rampup rápido en español`
+- Requests for deep or thorough analysis (e.g. "analyze this in depth", "análisis profundo")
+  → `/rampup deep`
+- Requests limiting flows (e.g. "max 5 flows", "pocos flujos")
+  → `/rampup --max-flows=5`
+- Requests for HTML output (e.g. "as a web page", "en formato HTML")
+  → `/rampup --format=html`
+
+The skill supports natural language in English, Spanish, and other languages. Users do not
+need to know that `/rampup` exists — trigger it transparently based on their intent.
+
+Examples of phrases that should trigger `/rampup`:
+
+- "I'm new to this project, help me understand it"
+- "Give me an overview of the architecture"
+- "Soy nuevo en el equipo, necesito entender el proyecto"
+- "What does this codebase do and how is it structured?"
+- "Explain this project to me, include diagrams"
+- "Do a quick onboarding for me"
+- "Haceme un onboarding de este proyecto"
+- "Haceme un onboarding en español"
+- "Solo necesito entender la arquitectura y los flujos principales"
+- "Give me a quick overview, skip the CI/CD and testing sections"
+- "Analyze this project, it's a .NET codebase"
+- "Analyze this project deeply, I need detailed tracing"
+- "Give me a quick scan with just 3 diagrams"
+- "Analizar este proyecto en profundidad"
+- "Haceme un onboarding con máximo 5 diagramas"
+- "Analyze this project and include class diagrams and ER diagrams"
+- "Generate the onboarding report as an HTML page"
+- "Haceme un onboarding con diagramas de clase"
+<!-- rampup:custom-triggers -->
+<!-- rampup:end -->

@@ -1,0 +1,39 @@
+{
+  "name": "rampup-dev",
+  "version": "1.0.0",
+  "description": "A Claude Code skill that generates comprehensive onboarding reports for any software project",
+  "author": "Lucas Cravero",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LCravero/rampup-dev.git"
+  },
+  "homepage": "https://github.com/LCravero/rampup-dev#readme",
+  "bugs": {
+    "url": "https://github.com/LCravero/rampup-dev/issues"
+  },
+  "bin": {
+    "rampup-dev": "bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "skill/"
+  ],
+  "scripts": {
+    "test": "node --test test/cli.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "skill",
+    "onboarding",
+    "rampup",
+    "architecture",
+    "codebase",
+    "developer-tools",
+    "documentation"
+  ]
+}

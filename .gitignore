@@ -1,0 +1,9 @@
+node_modules/
+*.tgz
+.DS_Store
+.env*
+.claude/settings.local.json
+.cursor/
+.vscode/
+npm-debug.log*
+docs/
