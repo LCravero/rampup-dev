@@ -302,6 +302,25 @@ The skill runs with `effort: high` for maximum reasoning depth. This is set in t
 
 `/rampup` is a [Claude Code skill](https://claude.ai/code) — a Markdown prompt file that Claude loads and executes using its built-in tools. When invoked, it:
 
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant S as /rampup Skill
+    participant C as Codebase
+
+    U->>S: /rampup [args]
+    S->>C: Read config & parse arguments
+    S->>C: Explore in parallel (manifests, structure, deps, CI)
+    S-->>U: Detected: TypeScript · NestJS · Clean Arch
+    S->>C: Discover & trace core business flows
+    S-->>U: Confirm flows?
+    U->>S: ok / remove 3 / add: reset
+    S->>C: Trace confirmed flows through code layers
+    S-->>S: Generate Mermaid diagrams
+    S->>C: Write structured report
+    S-->>U: Onboarding report saved to ./ONBOARDING.md
+```
+
 1. Reads `.claude/rampup.config.md` if present to load project-level defaults
 2. Parses your request — mode, language, section filters, and focus area — from natural language or flags
 3. Detects your project type, language, and framework from manifests and lockfiles
