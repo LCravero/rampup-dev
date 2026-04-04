@@ -6,4 +6,5 @@ node_modules/
 .cursor/
 .vscode/
 npm-debug.log*
+.npmrc
 docs/
